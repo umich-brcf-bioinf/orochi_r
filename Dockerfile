@@ -1,7 +1,7 @@
-FROM bioconductor/bioconductor_docker:RELEASE_3_23-r-4.6.1
+FROM bioconductor/bioconductor_docker:RELEASE_3_24-r-4.6.2
 
 # Bioconductor packages are fixed by the release above; CRAN packages by this snapshot date
-ARG CRAN_SNAPSHOT=2026-09-25
+ARG CRAN_SNAPSHOT=2026-12-29
 
 ENV OMP_NUM_THREADS=1
 ENV OPENBLAS_NUM_THREADS=1
