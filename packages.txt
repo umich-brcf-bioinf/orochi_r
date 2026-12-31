@@ -38,6 +38,7 @@ statmod
 testthat
 tidyverse
 UpSetR
+WebGestaltR
 yaml
 
 # Bioconductor
