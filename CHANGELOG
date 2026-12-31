@@ -1,3 +1,7 @@
+# 0.6.1
+
+- Add apeglm and ashr, the DESeq2 log2 fold change shrinkage estimators
+
 # 0.6.0
 
 - Bioc 3.24 (R 4.6.2), with annotatr 1.40.0
