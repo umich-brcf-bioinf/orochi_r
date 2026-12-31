@@ -1,7 +1,8 @@
 # 0.6.0
 
 - Bioc 3.24 (R 4.6.2), with annotatr 1.40.0
-- CRAN snapshot 2026-12-29
+- CRAN snapshot 2026-11-30, the last one with RPMM, which ENmix imports (CRAN archived RPMM on 2026-11-30)
+- install.R stops before the installation if a package or a dependency is not in the repositories
 
 # 0.5.3
 

@@ -21,6 +21,19 @@ pkgs = readLines('/opt/orochi_r/packages.txt')
 pkgs = trimws(sub('#.*', '', pkgs))
 pkgs = pkgs[pkgs != '']
 
+# Stop before the installation if a package or a dependency is not in the repositories.
+# BiocManager::install() only warns about it, and check.R runs after the full installation.
+# GitHub packages (user/repo) are not covered here.
+repos = c(BiocManager::repositories(), CRAN = cran)
+avail = available.packages(repos = repos)
+repo_pkgs = grep('/', pkgs, value = TRUE, invert = TRUE)
+deps = unlist(tools::package_dependencies(repo_pkgs, db = avail, recursive = TRUE))
+base_pkgs = rownames(installed.packages(priority = 'base'))
+missing_pkgs = setdiff(c(repo_pkgs, deps), c(rownames(avail), base_pkgs))
+if (length(missing_pkgs) > 0) {
+    stop('Not available in the repositories: ', paste(missing_pkgs, collapse = ', '))
+}
+
 # preprocessCore must be built from source with threading disabled; multithreaded
 # builds caused threading errors in the pipelines. Install it first, from the
 # Bioconductor source repository only (the image's binary repository serves Linux
