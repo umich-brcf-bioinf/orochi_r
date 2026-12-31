@@ -4,6 +4,7 @@
 # check.R loads every package listed here and fails the build if any is missing.
 
 # CRAN
+ashr
 broom
 circlize
 ComplexUpset
@@ -41,6 +42,7 @@ yaml
 
 # Bioconductor
 annotatr
+apeglm
 BiocStyle
 BSgenome.Dmelanogaster.UCSC.dm6
 BSgenome.Drerio.UCSC.danRer11
