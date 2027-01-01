@@ -1,3 +1,8 @@
+# 0.6.3
+
+- Add clusterProfiler, ReactomePA, reactome.db and msigdbr, for functional enrichment, and rGREAT, for enrichment of regions
+- Add txdbmaker, which annotatr needs for the MANE Select annotations and for annotations from a GTF
+
 # 0.6.2
 
 - Add WebGestaltR, for GSEA and ORA of gene sets
